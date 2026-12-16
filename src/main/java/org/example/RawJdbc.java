@@ -2,14 +2,14 @@ package org.example;
 
 import java.sql.*;
 
-public class Main
+public class RawJdbc
 {
     // PostgreSQL Database Configuration
     private static final String URL = "jdbc:postgresql://localhost:5433/maven-project4";
     private static final String USERNAME = "postgres";
     private static final String PASSWORD = "Puttu@123";
 
-    // Establish Database Connection, DriverManager interact with drivers, in our case postgres driver.
+    // Establish Database Connection, DriverManager interact with drivers, in our case Postgres driver.
     public static Connection getConnection() throws SQLException
     {
         return DriverManager.getConnection(URL, USERNAME, PASSWORD);
