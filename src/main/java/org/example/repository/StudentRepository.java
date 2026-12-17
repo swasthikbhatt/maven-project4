@@ -29,6 +29,7 @@ public class StudentRepository
     }
 
     // READ - Get Student By ID
+    // queryForObject always returns 1 row.
     public Student getStudentById(long id)
     {
         String sql = "SELECT * FROM students WHERE id = ?";

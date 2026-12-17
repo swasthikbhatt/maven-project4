@@ -6,6 +6,22 @@ import org.example.repository.StudentRepository;
 
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
+/* In Raw JDBC everytime we have to establish the connection and break it.
+   Connection establishment with db is a very expensive resource.
+   For every 10,000 request we can't do 10,0000 connection.
+
+   So we use connection pool(Just like thread pool) where active connection will be there.
+   here we use/borrow the connection from the connection pool,
+   Once our application is done we put the connection back to the connection pool.
+
+   Spring boot by defaul use HikariCP connection pool, we can use different connection pool also.
+   HikariCP creates the connection pool and keep some active connection.
+   We can give how many active connection to keep?
+   How much idel time wait for connection.
+   More connection means more load to database.
+
+   Whenever we do DataSource.getConnection() will get the connection from this connection pool.
+ */
 public class SpringJdbc
 {
     public static void main(String[] args)
@@ -45,7 +61,6 @@ public class SpringJdbc
             System.out.println("\n--- DELETE ---");
             int deletedRows = repository.deleteStudent(1L);
             System.out.println("Rows deleted: " + deletedRows);
-
 
             // VERIFY
             System.out.println("\n--- FINAL STUDENT LIST ---");

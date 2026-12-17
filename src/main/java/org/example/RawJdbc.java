@@ -173,10 +173,11 @@ public class RawJdbc
     {
         String sql = "truncate table students restart identity";
 
+        // truncate is not a row-counting command in PostgreSQL. executeUpdate() returns the number of affected rows for INSERT, UPDATE and DELETE, but for statements that don't report a row count (like TRUNCATE or CREATE TABLE) the JDBC driver returns 0.
         try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql))
         {
-            ps.executeUpdate();
-            System.out.println("All students deleted successfully");
+            int count = ps.executeUpdate();
+            System.out.println("All " + count + " rows/students deleted successfully");
         }
     }
 }

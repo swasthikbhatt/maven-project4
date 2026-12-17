@@ -14,6 +14,8 @@ import javax.sql.DataSource;
 @Configuration
 public class AppConfig
 {
+    // HikariDataSource implements DataSource, means DataSource is a interface when we create object we get HikariDataSource object i.e ConnectionPool.
+    // JDBCTemplate use DataSource to get the connections.
     // Configure Database Connection
     @Bean
     public DataSource dataSource()
